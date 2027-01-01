@@ -1,0 +1,137 @@
+{
+  "title": "Command+V pastes plain text, Command+Shift+V keeps formatting",
+  "rules": [
+    {
+      "description": "Cmd+V plain paste; Cmd+Shift+V rich paste",
+      "manipulators": [
+        {
+          "conditions": [
+            {
+              "bundle_identifiers": [
+                "^com\\.t3tools\\.t3code$"
+              ],
+              "type": "frontmost_application_unless"
+            }
+          ],
+          "from": {
+            "key_code": "v",
+            "modifiers": {
+              "mandatory": [
+                "command",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "v",
+              "modifiers": [
+                "left_command"
+              ],
+              "repeat": false
+            }
+          ],
+          "type": "basic"
+        },
+        {
+          "conditions": [
+            {
+              "bundle_identifiers": [
+                "^com\\.t3tools\\.t3code$"
+              ],
+              "type": "frontmost_application_unless"
+            }
+          ],
+          "from": {
+            "key_code": "v",
+            "modifiers": {
+              "mandatory": [
+                "command"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "v",
+              "modifiers": [
+                "left_command"
+              ],
+              "repeat": false,
+              "conditions": [
+                {
+                  "bundle_identifiers": [
+                    "^com\\.openai\\.chat$",
+                    "^com\\.microsoft\\.VSCode$",
+                    "^co\\.posit\\.positron$",
+                    "^com\\.apple\\.Terminal$"
+                  ],
+                  "type": "frontmost_application_if"
+                }
+              ]
+            },
+            {
+              "key_code": "v",
+              "modifiers": [
+                "left_command",
+                "left_option",
+                "left_shift"
+              ],
+              "repeat": false,
+              "conditions": [
+                {
+                  "bundle_identifiers": [
+                    "^com\\.openai\\.codex$",
+                    "^com\\.apple\\.Notes$",
+                    "^com\\.apple\\.TextEdit$",
+                    "^com\\.apple\\.mail$",
+                    "^com\\.apple\\.iWork\\.Pages$",
+                    "^com\\.apple\\.iWork\\.Numbers$",
+                    "^com\\.apple\\.iWork\\.Keynote$",
+                    "^com\\.apple\\.Stickies$",
+                    "^com\\.apple\\.freeform$"
+                  ],
+                  "type": "frontmost_application_if"
+                }
+              ]
+            },
+            {
+              "key_code": "v",
+              "modifiers": [
+                "left_command",
+                "left_shift"
+              ],
+              "repeat": false,
+              "conditions": [
+                {
+                  "bundle_identifiers": [
+                    "^com\\.openai\\.chat$",
+                    "^com\\.microsoft\\.VSCode$",
+                    "^co\\.posit\\.positron$",
+                    "^com\\.apple\\.Terminal$",
+                    "^com\\.openai\\.codex$",
+                    "^com\\.apple\\.Notes$",
+                    "^com\\.apple\\.TextEdit$",
+                    "^com\\.apple\\.mail$",
+                    "^com\\.apple\\.iWork\\.Pages$",
+                    "^com\\.apple\\.iWork\\.Numbers$",
+                    "^com\\.apple\\.iWork\\.Keynote$",
+                    "^com\\.apple\\.Stickies$",
+                    "^com\\.apple\\.freeform$"
+                  ],
+                  "type": "frontmost_application_unless"
+                }
+              ]
+            }
+          ],
+          "type": "basic"
+        }
+      ]
+    }
+  ]
+}

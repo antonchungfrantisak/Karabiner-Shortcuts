@@ -1,0 +1,34 @@
+{
+  "title": "Caps Lock switches the input source",
+  "rules": [
+    {
+      "description": "Caps Lock -> native next input source",
+      "manipulators": [
+        {
+          "from": {
+            "key_code": "caps_lock",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "hold_down_milliseconds": 100,
+              "key_code": "spacebar",
+              "modifiers": [
+                "left_control",
+                "left_option"
+              ]
+            },
+            {
+              "key_code": "vk_none"
+            }
+          ],
+          "type": "basic"
+        }
+      ]
+    }
+  ]
+}
